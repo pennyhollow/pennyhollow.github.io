@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페니마을 오늘의 미션</title>
+<meta name="description" content="페니마을 4주 용돈 습관 프로그램 - 오늘의 미션">
+<style>
+  :root { --ink:#2B2F4A; --cream:#FFF8EC; --red:#E8506A; --blue:#5AA9E6; --orange:#F5A04A; --pink:#EE7C9A; --grey:#6F7391; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--cream); color:var(--ink);
+         font-family: "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:32px 20px; }
+  main { width:100%; max-width:440px; text-align:center; }
+  .jars { display:flex; justify-content:center; gap:14px; margin-bottom:28px; }
+  .jar { width:74px; height:92px; border:5px solid var(--ink); border-radius:18px; background:#EEF6FF; position:relative; }
+  .jar::before { content:""; position:absolute; left:6px; right:6px; top:-20px; height:16px; border:5px solid var(--ink); border-radius:8px; background:var(--c); }
+  .jar span { position:absolute; left:50%; top:30px; transform:translateX(-50%); font-size:14px; font-weight:800; white-space:nowrap; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  .sub { font-size:18px; color:var(--red); font-weight:800; margin:0 0 26px; }
+  .card { background:#fff; border:3px solid var(--ink); border-radius:22px; padding:22px 20px; font-size:17px; line-height:1.6; }
+  .card b { color:var(--red); }
+  .foot { margin-top:22px; font-size:13px; color:var(--grey); }
+</style>
+</head>
+<body>
+<main>
+  <div class="jars">
+    <div class="jar" style="--c:var(--blue)"><span>모으기</span></div>
+    <div class="jar" style="--c:var(--orange)"><span>쓰기</span></div>
+    <div class="jar" style="--c:var(--pink)"><span>나누기</span></div>
+  </div>
+  <h1>페니마을 오늘의 미션</h1>
+  <p class="sub">곧 열려요</p>
+  <div class="card">
+    냉장고 체크판의 QR을 찍으면<br>이곳에서 <b>오늘 볼 미션 영상</b>이 나와요.<br><br>
+    지금은 준비 중이에요.<br>미션이 열리는 날 다시 찍어 주세요.
+  </div>
+  <p class="foot">페니마을 4주 용돈 습관 프로그램<br>© Penny Hollow Money Tales · 페니마을 돈이야기</p>
+</main>
+</body>
+</html>
