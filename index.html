@@ -118,8 +118,8 @@ details small{color:var(--soft);font-size:14px}
   <video id="guideVid" controls playsinline preload="none" poster="v/guide.jpg" src="v/guide.mp4" style="width:100%;border-radius:14px;margin-top:8px;background:#000"></video>
   <ol class="steps">
     <li><b>받은 날 (5분)</b><br>냉장고 체크판 1장을 인쇄해 붙여요. 체크판의 QR을 휴대폰으로 찍고, 아이 이름을 쓰고 "시작하기"를 눌러요. 병이나 컵, 봉투 세 개도 준비해 두면 좋아요.</li>
-    <li><b>매일 (하루 2분)</b><br>이 페이지를 열면 오늘 미션이 바로 나와요. 영상 보기 → 오늘 할 일 하기 → "어른이 물어봐 주세요" 질문 하나 → 체크판 동그라미 칠하기.</li>
-    <li><b>주마다</b><br>영상은 한 주에 5편씩 열려요(1월 15일·22일·29일, 2월 5일). 주말에는 체크판의 별을 칠하며 한 주를 돌아봐요.</li>
+    <li><b>매일 (하루 2분)</b><br>이 페이지를 열면 오늘 미션이 바로 나와요. 받은 미션 영상 보기 → 오늘 할 일 하기 → "어른이 물어봐 주세요" 질문 하나 → 체크판 동그라미 칠하기.</li>
+    <li><b>주마다</b><br>미션은 한 주에 5편씩 열리고, 미션 영상은 같은 날 후원자에게 보내 드려요(1월 15일·22일·29일, 2월 5일). 주말에는 체크판의 별을 칠하며 한 주를 돌아봐요.</li>
     <li><b>자료실 PDF는 언제?</b><br>꼭 필요하지 않아요. 더 하고 싶은 날 "필수 10장"부터 꺼내 쓰세요. 세뱃돈 팩은 설날 전에 한 번.</li>
     <li><b>못 한 날은?</b><br>넘어가도 괜찮아요. 체크판 번호를 누르면 원하는 미션으로 갈 수 있어요.</li>
   </ol>
@@ -173,12 +173,13 @@ details small{color:var(--soft);font-size:14px}
 <section id="today" class="card" hidden>
   <div class="lab"><span class="chip" id="wkChip"></span><span id="numLab"></span></div>
   <h2 id="mTitle"></h2>
-  <div class="vid"><video id="vid" controls playsinline preload="metadata"></video></div>
+  <div class="vid" style="display:none"><video id="vid" playsinline preload="none"></video></div>
+  <div class="task"><div class="t">미션 영상</div><p>미션 영상은 후원자 선물로 날짜에 맞춰 보내 드려요(1월 15일·22일·29일, 2월 5일). 받은 영상을 본 뒤 아래 할 일을 해 봐요.</p></div>
   <div class="task"><div class="t">오늘 할 일</div><p id="mTask"></p></div>
   <div class="ask"><div class="t">어른이 물어봐 주세요</div><p id="mAsk"></p></div>
   <button class="big" id="doneBtn" disabled>다 했어요! 동그라미 칠하기</button>
-  <p class="hint" id="doneHint">영상을 끝까지 보면 버튼을 누를 수 있어요.</p>
-  <div class="center"><button class="ghost" id="skipWatch">영상은 전에 봤어요</button></div>
+  <p class="hint" id="doneHint">받은 미션 영상을 본 뒤 아래 버튼을 눌러 주세요.</p>
+  <div class="center"><button class="ghost" id="skipWatch">영상을 봤어요</button></div>
 </section>
 
 <section id="empty" class="card" hidden>
@@ -324,8 +325,6 @@ function renderMission(n){const m=M[n],w=wkOf(n),k=kid();
  $('wkChip').textContent=w.n+' · '+w.t;$('wkChip').style.background=w.c;
  $('numLab').textContent='미션 '+n+(k.done.includes(n)?' · 칠했어요':'');
  $('mTitle').textContent=m[0];
- const v=$('vid'),src='v/mission_'+pad(n)+'.mp4';
- if(v.getAttribute('src')!==src){v.setAttribute('src',src);v.setAttribute('poster','v/p'+pad(n)+'.jpg');v.load()}
  $('mTask').textContent=m[2];$('mAsk').textContent=m[3];setDone();}
 function setDone(){const did=kid().done.includes(viewN);
  $('doneBtn').disabled=!watched||did;$('doneBtn').textContent=did?'칠했어요 ★':'다 했어요! 동그라미 칠하기';
