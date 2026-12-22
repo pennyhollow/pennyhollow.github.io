@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페니마을 오늘의 미션</title>
+<meta name="claude:search" content="어린이 용돈 습관 프로그램의 오늘의 미션 페이지. 하루 1분 미션 영상을 보고 한 달 체크판을 칠하며 모으기, 쓰기, 나누기를 배운다. 동물 캐릭터 그림과 둥근 글꼴의 밝은 모바일 화면.">
+<meta name="description" content="페니마을 한 달 용돈 습관 프로그램 · 오늘의 미션 영상과 체크판">
+<meta name="apple-mobile-web-app-title" content="페니마을">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="apple-touch-icon" href="img/bami.png">
+<link rel="icon" href="img/bami.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 아이에게 말 거는 다정한 동화책 / IDEA: 냉장고에 붙은 체크판이 휴대폰 안으로
+   COLOUR: 크림 바탕, 주마다 하늘·주황·분홍·초록 / TYPE: Jua(제목) + Gowun Dodum(본문) / LAYOUT: 휴대폰 한 열, 큰 버튼 */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8EC,#1c1a24);--card:light-dark(#FFFFFF,#2a2735);--ink:light-dark(#2B2F4A,#F4EFE6);--soft:light-dark(#6F7391,#B9B4C8);--line:light-dark(#E7DFD0,#3d3a4a);--blue:#5AA9E6;--orange:#F5A04A;--pink:#EE7C9A;--green:#5DBB7A;--red:#E8506A;--yel:#FFD84A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.2;margin:0}
+button,a.btn{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:46px;height:auto}
+.top h1{font-size:26px}
+.kids{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.kid{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:4px 14px;min-height:40px;border-radius:999px;font-family:Jua,sans-serif;font-size:17px}
+.kid[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.kid.add{color:var(--soft);border-style:dashed}
+.prog{font-size:14px;color:var(--soft);margin-top:6px}
+/* setup */
+#setup h2{font-size:28px;margin-bottom:6px}
+#setup label{display:block;font-weight:700;margin:14px 0 6px}
+#setup input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.big{display:block;width:100%;background:var(--red);color:#fff;font-family:Jua,sans-serif;font-size:22px;margin-top:14px;padding:10px}
+.ghost{background:transparent;color:var(--soft);text-decoration:underline;min-height:44px;font-size:15px}
+.err{color:var(--red);font-size:15px;min-height:1.4em;margin:6px 0 0}
+details{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details ol{margin:6px 0 0;padding-left:20px}
+details li{margin:4px 0}
+details small{color:var(--soft);font-size:14px}
+.key{display:inline-block;min-width:22px;text-align:center;font-weight:700;border:1.5px solid var(--line);border-radius:6px;padding:0 4px;line-height:1.3}
+/* today */
+.lab{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.chip{border-radius:999px;padding:3px 12px;color:#2B2F4A;font-weight:700;font-size:14px}
+#today h2{font-size:30px;margin:8px 0 12px}
+.vid{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:72vh;margin:0 auto}
+.vid video{width:100%;height:100%;display:block;object-fit:contain}
+.task{margin-top:14px;background:var(--bg);border-radius:16px;padding:14px}
+.task .t{font-family:Jua,sans-serif;font-size:16px;color:var(--soft)}
+.task p{margin:4px 0 0;font-size:19px}
+.ask{margin-top:10px;background:#FDE3E8;color:#2B2F4A;border-radius:16px;padding:12px 14px}
+.ask .t{font-family:Jua,sans-serif;font-size:15px;color:#C23A55}
+.ask p{margin:2px 0 0;font-size:18px}
+#doneBtn:disabled{background:var(--line);color:var(--soft);cursor:default}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:8px 0 0}
+.center{text-align:center}
+/* board */
+#boardCard h3{font-size:22px;margin-bottom:4px}
+.sub{font-size:14px;color:var(--soft);margin:0 0 10px}
+.wk{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:8px}
+.wn{font-family:Jua,sans-serif;font-size:18px;color:#2B2F4A;border-radius:12px;text-align:center;padding:10px 0}
+.dot{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:var(--card);color:var(--soft);font-family:Jua,sans-serif;font-size:17px;min-height:0;padding:0;display:grid;place-items:center;position:relative}
+.dot.on{color:#2B2F4A;border-color:#2B2F4A}
+.dot.next{box-shadow:0 0 0 4px var(--yel)}
+.dot.lock{opacity:.45;border-style:dashed}
+.dot.on::after{content:"★";position:absolute;font-size:12px;top:-4px;right:-2px;color:#E0A800}
+#certBtn{background:var(--yel);color:#2B2F4A;width:100%;font-family:Jua,sans-serif;font-size:19px;margin-top:10px}
+/* stories */
+#stories h3{font-size:22px;margin-bottom:4px}
+.ep{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:16px;padding:10px 14px;margin-top:8px;min-height:56px}
+.ep b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.ep span{font-size:14px;color:var(--soft)}
+.ep .go{margin-left:auto;font-family:Jua,sans-serif;color:var(--red)}
+.guide summary{min-height:48px}.steps{margin:10px 0 0;padding-left:22px}.steps li{margin:10px 0;font-size:16px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:18px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#2B2F4A;color:#fff;padding:12px 16px;border-radius:14px;font-size:15px;max-width:calc(100% - 32px);z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.dlg{position:fixed;inset:0;background:rgba(20,18,30,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:100%;max-width:420px;text-align:center}
+.box>img{width:110px;animation:hop .6s ease-out}
+.box h2{font-size:30px;margin:8px 0 4px}
+.stars{font-size:28px;color:#E0A800;letter-spacing:6px}
+.row2{display:flex;gap:10px;margin-top:16px}
+.row2 button{flex:1;font-family:Jua,sans-serif;font-size:18px}
+.ok{background:var(--red);color:#fff}.no{background:var(--line);color:var(--ink)}
+@keyframes hop{0%{transform:translateY(30px) scale(.8);opacity:0}60%{transform:translateY(-8px)}100%{transform:none;opacity:1}}
+.cert{border:6px double #E0A800;border-radius:18px;padding:18px 12px;background:#FFFDF6;color:#2B2F4A}
+.cert .chars{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:6px}
+.cert .chars img{width:58px}
+.cert h2{font-size:26px;color:#E8506A}
+.cert .nm{font-family:Jua,sans-serif;font-size:34px;margin:6px 0}
+.cert p{margin:4px 0;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="img/bami.png" alt="">
+  <h1>페니마을 오늘의 미션</h1>
+</header>
+<div id="kidBar" hidden>
+  <div class="kids" id="kids" role="group" aria-label="아이 고르기"></div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<details id="start" class="card guide">
+  <summary><span class="jua" style="font-size:22px">처음이세요? 1분 시작 안내</span></summary>
+  <video id="guideVid" controls playsinline preload="none" poster="v/guide.jpg" src="v/guide.mp4" style="width:100%;border-radius:14px;margin-top:8px;background:#000"></video>
+  <ol class="steps">
+    <li><b>받은 날 (5분)</b><br>냉장고 체크판 1장을 인쇄해 붙여요. 체크판의 QR을 휴대폰으로 찍고, 아이 이름을 쓰고 "시작하기"를 눌러요. 병이나 컵, 봉투 세 개도 준비해 두면 좋아요.</li>
+    <li><b>매일 (하루 2분)</b><br>이 페이지를 열면 오늘 미션이 바로 나와요. 받은 미션 영상 보기 → 오늘 할 일 하기 → "어른이 물어봐 주세요" 질문 하나 → 체크판 동그라미 칠하기.</li>
+    <li><b>주마다</b><br>미션은 한 주에 5편씩 열리고, 미션 영상은 같은 날 후원자에게 보내 드려요(1월 15일·22일·29일, 2월 5일). 주말에는 체크판의 별을 칠하며 한 주를 돌아봐요.</li>
+    <li><b>자료실 PDF는 언제?</b><br>꼭 필요하지 않아요. 더 하고 싶은 날 "필수 10장"부터 꺼내 쓰세요. 세뱃돈 팩은 설날 전에 한 번.</li>
+    <li><b>못 한 날은?</b><br>넘어가도 괜찮아요. 체크판 번호를 누르면 원하는 미션으로 갈 수 있어요.</li>
+  </ol>
+</details>
+
+<section id="setup" class="card" hidden>
+  <h2 id="setupTitle">아이 이름을 써 주세요</h2>
+  <p id="setupText">이름은 체크판과 수료증에 나와요.<br>이 휴대폰에만 저장돼요.</p>
+  <form id="setupForm">
+    <label for="nameIn">아이 이름</label>
+    <input id="nameIn" maxlength="12" autocomplete="off" placeholder="예: 지우">
+    <p class="err" id="nameErr"></p>
+    <button class="big" type="submit" id="setupBtn">시작하기</button>
+    <button class="ghost" type="button" id="setupCancel" hidden>취소</button>
+  </form>
+  <details id="homeHelp">
+    <summary>휴대폰 홈 화면에 바로가기 만들기</summary>
+    <p>바로가기를 만들면 다음부터 아이콘만 누르면 오늘 미션이 열려요.</p>
+    <div id="osIos">
+      <b>아이폰</b>
+      <ol>
+        <li><b>사파리</b>에서 이 화면을 열어요.<br><small>카카오톡 안에서 열렸다면 오른쪽 아래 메뉴에서 "다른 브라우저로 열기"를 눌러요.</small></li>
+        <li>화면 아래 공유 버튼(네모에서 화살표가 위로 나온 모양)을 눌러요.</li>
+        <li>목록을 위로 밀어서 <b>"홈 화면에 추가"</b>를 눌러요.</li>
+        <li>오른쪽 위 <b>"추가"</b>를 누르면 끝!</li>
+      </ol>
+    </div>
+    <div id="osAnd">
+      <b>갤럭시 (크롬)</b>
+      <ol>
+        <li>오른쪽 위 <span class="key">⋮</span> 를 눌러요.</li>
+        <li><b>"홈 화면에 추가"</b>를 눌러요. <small>"앱 설치"로 보일 수도 있어요.</small></li>
+      </ol>
+      <b>갤럭시 (삼성 인터넷)</b>
+      <ol>
+        <li>아래 오른쪽 <span class="key">≡</span> 를 눌러요.</li>
+        <li><b>"현재 페이지 추가"</b> → <b>"홈 화면"</b>을 눌러요.</li>
+      </ol>
+    </div>
+    <p>매일 같은 시간에 하려면 휴대폰 시계에 반복 알람을 하나 맞춰 두세요. (예: 저녁 7시 "페니마을")</p>
+  </details>
+</section>
+
+<section id="news" class="card" hidden style="border:3px solid var(--orange)">
+  <div class="lab"><span class="chip" id="newsChip"></span></div>
+  <h3 style="margin:6px 0 4px">이번 주 밤이 소식</h3>
+  <p id="newsText" style="margin:0 0 10px"></p>
+  <div class="ask"><div class="t">주말에 어른이 물어봐 주세요</div><p id="newsAsk"></p></div>
+</section>
+
+<section id="today" class="card" hidden>
+  <div class="lab"><span class="chip" id="wkChip"></span><span id="numLab"></span></div>
+  <h2 id="mTitle"></h2>
+  <div class="vid" style="display:none"><video id="vid" playsinline preload="none"></video></div>
+  <div class="task"><div class="t">미션 영상</div><p>미션 영상은 후원자 선물로 날짜에 맞춰 보내 드려요(1월 15일·22일·29일, 2월 5일). 받은 영상을 본 뒤 아래 할 일을 해 봐요.</p></div>
+  <div class="task"><div class="t">오늘 할 일</div><p id="mTask"></p></div>
+  <div class="ask"><div class="t">어른이 물어봐 주세요</div><p id="mAsk"></p></div>
+  <button class="big" id="doneBtn" disabled>다 했어요! 동그라미 칠하기</button>
+  <p class="hint" id="doneHint">받은 미션 영상을 본 뒤 아래 버튼을 눌러 주세요.</p>
+  <div class="center"><button class="ghost" id="skipWatch">영상을 봤어요</button></div>
+</section>
+
+<section id="empty" class="card" hidden>
+  <h2 id="emptyTitle" style="font-size:26px"></h2>
+  <p id="emptyText"></p>
+</section>
+
+<section id="boardCard" class="card" hidden>
+  <h3>한 달 체크판</h3>
+  <p class="sub">번호를 누르면 그 미션으로 가요. 못 한 날은 넘어가도 괜찮아요.</p>
+  <div id="board"></div>
+  <button id="certBtn" hidden>수료증 받기</button>
+</section>
+
+<section id="stories" class="card" hidden>
+  <h3>이야기 영상</h3>
+  <p class="sub">밤이와 친구들의 만화예요. 유튜브에서 열려요.<br>1화·2화는 한국어로 볼 수 있어요. 3화는 영어판이 먼저 나왔고, 한국어판은 준비하고 있어요.</p>
+  <a class="ep" href="https://youtu.be/R91W25c-skE" target="_blank" rel="noopener"><div><b>1화 · 로봇을 사고 싶은 밤이</b><br><span>모으기 · 쓰기 · 나누기</span></div><span class="go">보기</span></a>
+  <a class="ep" href="https://youtu.be/uJf8Ovkbsu8" target="_blank" rel="noopener"><div><b>2화 · 주머니가 텅 빈 콩이</b><br><span>필요한 것 먼저, 갖고 싶은 건 다음</span></div><span class="go">보기</span></a>
+  <a class="ep" href="https://youtu.be/6FhBA4yP5yQ" target="_blank" rel="noopener"><div><b>3화 · 따뜻한 목도리 상자</b><br><span>조금씩 함께 나누기</span></div><span class="go">보기</span></a>
+</section>
+
+<section id="shareCard" class="card" hidden>
+  <h3 style="font-size:22px;margin-bottom:4px">친구에게 알려 주기</h3>
+  <p class="sub">좋았다면 다른 집에도 알려 주세요. 자유롭게 나눠도 괜찮아요.</p>
+  <button class="big" id="shareBtn" style="background:var(--blue);margin-top:6px">카톡·문자로 보내기</button>
+  <p class="sub" style="margin:14px 0 6px">밤이와 친구들의 새 이야기 소식</p>
+  <div class="links">
+    <a class="ep" href="https://www.youtube.com/@PennyHollowKR" target="_blank" rel="noopener"><b>유튜브</b><span class="go">구독하기</span></a>
+    <a class="ep" href="https://www.instagram.com/pennyhollow_kr/" target="_blank" rel="noopener"><b>인스타그램</b><span class="go">팔로우하기</span></a>
+  </div>
+</section>
+
+<nav class="foot" id="foot" hidden>
+  <button class="ghost" id="helpBtn">홈 화면 바로가기 만들기</button>
+  <button class="ghost" id="resetBtn">이 아이 기록 지우기</button>
+</nav>
+<p class="note" id="aiNote" hidden>그림과 목소리를 만들 때 AI 도구를 썼어요.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlg" id="praise" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="box">
+    <img id="pImg" src="img/bami.png" alt="">
+    <div class="stars">★★★</div>
+    <h2 id="pTitle"></h2>
+    <p id="pText"></p>
+    <div class="row2"><button class="ok" id="pOk">좋아!</button></div>
+  </div>
+</div>
+<div class="dlg" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="box">
+    <h2 id="cTitle" style="font-size:24px"></h2>
+    <p>칠한 동그라미가 다 지워져요.</p>
+    <div class="row2"><button class="no" id="cNo">아니요</button><button class="ok" id="cYes">지우기</button></div>
+  </div>
+</div>
+<div class="dlg" id="certDlg" hidden role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="box">
+    <div class="cert">
+      <div class="chars"><img src="img/grandma.png" alt=""><img src="img/kong.png" alt=""><img src="img/bami.png" alt=""><img src="img/duri.png" alt=""></div>
+      <h2 id="certTitle">페니마을 돈 습관 지킴이</h2>
+      <div class="nm" id="certName"></div>
+      <p>한 달 동안 돈 공부를 끝까지 했어요.</p>
+      <p id="certDate"></p>
+      <p style="font-size:13px;color:#6F7391">페니마을 친구들 드림</p>
+    </div>
+    <div class="row2"><button class="no" id="certOk">닫기</button><button class="ok" id="certSave">그림으로 저장</button></div>
+    <p style="font-size:15px;margin:14px 0 6px"><b>다음 이야기도 같이 해요!</b><br>밤이와 친구들의 새 이야기 소식을 받아 보세요.</p>
+    <div class="row2" style="margin-top:6px"><a class="btn ok" style="flex:1;display:grid;place-items:center;text-decoration:none;font-family:Jua,sans-serif;font-size:17px" href="https://www.youtube.com/@PennyHollowKR" target="_blank" rel="noopener">유튜브 구독</a><a class="btn ok" style="flex:1;display:grid;place-items:center;text-decoration:none;font-family:Jua,sans-serif;font-size:17px;background:var(--orange)" href="https://www.instagram.com/pennyhollow_kr/" target="_blank" rel="noopener">인스타 팔로우</a></div>
+    <button class="ghost" id="certShare">다른 집에도 알려 주기</button>
+    <p style="font-size:13px;color:var(--soft);margin:8px 0 0">저장이 안 되면 화면을 캡처해도 돼요.</p>
+  </div>
+</div>
+
+</div>
+<script>
+{
+const WEEKS=[{n:'첫째 주',t:'모으기',c:'var(--blue)'},{n:'둘째 주',t:'필요한 것 먼저',c:'var(--orange)'},{n:'셋째 주',t:'나누고 기다리기',c:'var(--pink)'},{n:'넷째 주',t:'목표 정하고 계획하기',c:'var(--green)'}];
+// 영상이 열리는 날(1/15 1주, 1/22 2주, 1/29 3주, 2/5 4주 — 텀블벅 '선물별 전달 방법과 날짜'와 같게 맞춤). 1번은 맛보기로 늘 열려요. 주소 끝에 ?preview=1 을 붙이면 다 열려요.
+const OPEN=['2027-01-15','2027-01-22','2027-01-29','2027-02-05'];
+const NEWS=[['이번 주엔 세 병을 만들고, 받은 돈을 세 병에 나눠 넣어 봐요.','세 병에 지금 얼마씩 들어 있어? 같이 세어 볼까?'],
+ ['이번 주엔 꼭 필요한 것과 갖고 싶은 것을 나눠 봐요. 필요한 것 먼저!','이번 주에 산 것 중에 꼭 필요했던 건 뭐였어?'],
+ ['이번 주엔 목도리 상자처럼 조금씩 함께 나누고, 사고 싶은 게 생기면 하루 기다려 봐요.','나누기 병의 돈으로 누구를 기쁘게 해 줄까?'],
+ ['이번 주엔 두리처럼 목표를 정하고, 정해진 돈으로 계획하고, 쓴 돈을 적어 봐요.','갖고 싶은 걸 사려면 몇 주를 모아야 할까?']];
+const WHO={B:['밤이','bami'],K:['콩이','kong'],D:['두리','duri'],G:['할머니','grandma']};
+const M={
+ 1:['첫 용돈, 세 병에 나눠 넣기','B','병이나 컵, 봉투 세 개를 찾아 모으기, 쓰기, 나누기 병으로 정해요. 이번 주 용돈을 얼마씩 넣을지 어른과 같이 정해서 나눠 넣어요. 용돈이 없으면 단추나 바둑알로 해도 돼요.','어떤 병에 가장 많이 넣었어?'],
+ 2:['우리 집 세 병 약속','B','병마다 이름을 쓰고(그림도 좋아요) 잘 보이는 곳에 나란히 놓아요. 종이에 우리 집 약속(모으기 얼마, 쓰기 얼마, 나누기 얼마)을 써서 병 옆에 붙여요.','다음 용돈 날은 언제야?'],
+ 3:['모으기 병 세어 보기','B','모으기 병에 든 돈을 꺼내서 하나, 둘, 셋, 세어 볼까? 센 다음 종이에 숫자를 적어요.','다음 주에는 얼마가 될까?'],
+ 4:['갖고 싶은 것 하나 고르기','B','돈을 모아서 사고 싶은 것 하나를 골라 종이에 그려 볼까?','그게 왜 갖고 싶어?'],
+ 5:['값 알아보기','K','어제 그린 것이 얼마인지 어른과 함께 알아볼까? 가게에서 보거나, 어른 휴대폰으로 찾아봐도 돼요. 값을 알았으면 그림 옆에 적어요.','생각보다 비쌌어, 쌌어?'],
+ 6:['집 안 물건 나누기','K','집에 있는 물건 다섯 개를 골라 와요. 꼭 필요한 것과 있으면 좋은 것, 두 무리로 나눠 볼까?','나누기 어려운 물건이 있었어?'],
+ 7:['그림 카드 나누기','K','종이를 작게 잘라 그림 카드를 만들어요. 장갑, 빵, 사탕, 풍선, 생각나는 걸 그려 봐. 필요한 것은 동그라미, 갖고 싶은 것은 세모 쪽에 놓아요.','제일 헷갈린 카드는 뭐였어?'],
+ 8:['산 것 떠올리기','K','요즘 산 것 하나를 떠올려 볼까? 그건 필요한 것이었어, 갖고 싶은 것이었어?','다시 산다면 똑같이 살 거야?'],
+ 9:['순서 정하기','G','사고 싶은 것 세 가지를 종이에 적고, 먼저 살 것부터 1, 2, 3 번호를 매겨 볼까?','왜 그 순서로 정했어?'],
+ 10:['가게 놀이','B','집에 있는 물건 세 개에 종이로 값을 붙여요. 단추나 바둑알 12개가 오늘의 동전이에요. 무엇을 살 수 있을까?','무엇을 제일 먼저 샀어?'],
+ 11:['누구를 도울까','K','나누기 병에 모은 돈으로 누구를 도울지 정해 볼까? 가족, 친구, 동네 이웃, 동물도 괜찮아요.','누구를 돕고 싶어?'],
+ 12:['작은 나눔','G','돈이 아니어도 돼. 오늘 누군가를 한 번 도와 볼까? 신발 정리, 동생 도와주기, 고맙다고 말하기도 나눔이에요.','돕고 나니 기분이 어땠어?'],
+ 13:['기다리기 달력','K','갖고 싶은 것을 살 수 있는 날을 달력에 표시해 볼까? 어른이랑 같이 세어 봐요.','며칠을 기다려야 해?'],
+ 14:['하루 기다리기','K','사고 싶은 것이 생기면 바로 사지 말고, 내일까지 기다려 볼까? 내일 다시 물어봐요.','내일도 똑같이 갖고 싶었어?'],
+ 15:['모은 만큼 칠하기','B','종이에 동그라미 열 개를 그려요. 한 칸이 얼마인지 어른과 정하고, 이번 주에 모은 만큼 칠해 볼까?','이제 몇 칸 남았어?'],
+ 16:['내 목표 정하기','D','종이 가운데에 내 목표를 크게 그리고, 그 아래에 값을 적어 볼까?','목표를 이루면 뭘 제일 먼저 할 거야?'],
+ 17:['몇 주 걸릴까','B','목표 값을 매주 모으는 돈으로 나눠 볼까? 어려우면 매주 모으는 만큼 바둑알을 한 줄씩 놓고, 줄이 몇 개인지 세어도 돼요.','몇 주를 기다리면 돼?'],
+ 18:['정해진 돈으로 계획하기','D','바둑알이나 단추 30개를 놓고, 파티에 살 것 세 가지와 값을 종이에 적어 볼까? 다 더해서 30을 넘지 않게!','돈이 남았어, 모자랐어?'],
+ 19:['한 달 돌아보기','G','세 병에 든 돈을 세어 보고, 기입장에 적은 쓴 돈도 같이 보며 한 달 동안 한 일을 어른과 이야기해 볼까?','한 달 동안 제일 잘한 일은 뭐야?'],
+ 20:['다음 달 약속','D','다음 달에도 지킬 약속 하나를 정해서 종이에 써 볼까? 냉장고 체크판 옆에 붙여요.','어떤 약속을 정했어?']
+};
+const pad=n=>String(n).padStart(2,'0');
+const PREVIEW=/[?&]preview=1/.test(location.search);
+function openDate(n){return OPEN[Math.floor((n-1)/5)]}
+function today(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function isOpen(n){return PREVIEW||n===1||today()>=openDate(n)}  // 1번은 맛보기로 늘 열림
+function dateKo(s){const[y,m,d]=s.split('-');return (+m)+'월 '+(+d)+'일'}
+const KEY='phm_mission_v1';
+let st={kids:[],cur:null}, viewN=null, watched=false;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(s&&Array.isArray(s.kids)){st.kids=s.kids.filter(k=>k&&typeof k.name==='string').map(k=>({id:String(k.id||Math.random()),name:k.name.slice(0,12),done:Array.isArray(k.done)?k.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=20):[]}));st.cur=s.cur}
+ if(!st.kids.find(k=>k.id===st.cur))st.cur=st.kids[0]?st.kids[0].id:null}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const kid=()=>st.kids.find(k=>k.id===st.cur);
+const $=id=>document.getElementById(id);
+let toastT;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+function nextNum(){const k=kid();for(let n=1;n<=20;n++)if(!k.done.includes(n))return n;return null}
+const wkOf=n=>WEEKS[Math.floor((n-1)/5)];
+function renderKids(){const box=$('kids');box.innerHTML='';
+ for(const k of st.kids){const b=document.createElement('button');b.className='kid';b.textContent=k.name;b.setAttribute('aria-pressed',k.id===st.cur);
+  b.addEventListener('click',()=>{st.cur=k.id;save();viewN=null;show()});box.appendChild(b)}
+ const a=document.createElement('button');a.className='kid add';a.textContent='+ 아이 추가';a.addEventListener('click',()=>openSetup(true));box.appendChild(a);
+ const k=kid();$('prog').textContent=k.name+'의 체크판 · 20칸 중 '+k.done.length+'칸 칠함';}
+function hideAll(){for(const id of['setup','news','today','empty','boardCard','stories','shareCard','foot','kidBar','aiNote'])$(id).hidden=true}
+function show(){hideAll();if(!kid()){openSetup(false);return}
+ $('kidBar').hidden=false;$('boardCard').hidden=false;$('stories').hidden=false;$('shareCard').hidden=false;$('foot').hidden=false;$('aiNote').hidden=false;
+ renderKids();renderBoard();renderNews();
+ const n=viewN??nextNum();
+ if(n&&isOpen(n)){$('today').hidden=false;renderMission(n)}
+ else{$('empty').hidden=false;const k=kid();
+  if(!n){$('emptyTitle').textContent='20개 미션을 다 했어요!';$('emptyText').textContent=k.name+', 정말 멋져요. 아래에서 수료증을 받아 보세요.'}
+  else{$('emptyTitle').textContent=n+'번 미션은 '+dateKo(openDate(n))+'에 열려요';$('emptyText').textContent='그동안 1번 미션을 다시 해 보거나, 아래 이야기 영상을 봐요.'}}}
+function renderNews(){const k=kid(),n=nextNum()||20,i=Math.floor((n-1)/5),w=WEEKS[i];$('news').hidden=false;
+ $('newsChip').textContent=k.name+' · '+w.n+' · '+w.t;$('newsChip').style.background=w.c;$('newsText').textContent=NEWS[i][0];$('newsAsk').textContent=NEWS[i][1]}
+function renderMission(n){const m=M[n],w=wkOf(n),k=kid();
+ if(viewN!==n){$('vid').pause()}viewN=n;watched=k.done.includes(n);
+ $('wkChip').textContent=w.n+' · '+w.t;$('wkChip').style.background=w.c;
+ $('numLab').textContent='미션 '+n+(k.done.includes(n)?' · 칠했어요':'');
+ $('mTitle').textContent=m[0];
+ $('mTask').textContent=m[2];$('mAsk').textContent=m[3];setDone();}
+function setDone(){const did=kid().done.includes(viewN);
+ $('doneBtn').disabled=!watched||did;$('doneBtn').textContent=did?'칠했어요 ★':'다 했어요! 동그라미 칠하기';
+ $('doneHint').hidden=watched||did;$('skipWatch').hidden=watched||did;}
+function renderBoard(){const k=kid(),nx=nextNum();
+ $('board').innerHTML=WEEKS.map((w,i)=>'<div class="wk"><div class="wn" style="background:'+w.c+'">'+w.n+'</div>'+
+  [1,2,3,4,5].map(j=>{const n=i*5+j,on=k.done.includes(n),op=isOpen(n);
+   return '<button class="dot'+(on?' on':'')+(n===nx&&!on&&op?' next':'')+(op?'':' lock')+'" data-n="'+n+'" style="'+(on?'background:'+w.c:'')+'" aria-label="'+n+'번 미션'+(on?', 칠함':'')+(op?'':', '+dateKo(openDate(n))+'에 열림')+'">'+n+'</button>'}).join('')+'</div>').join('');
+ $('certBtn').hidden=k.done.length<20;}
+$('board').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;const n=+b.dataset.n;
+ if(!isOpen(n)){toast(n+'번 미션은 '+dateKo(openDate(n))+'에 열려요.');return}
+ viewN=n;show();$('today').scrollIntoView({behavior:'smooth',block:'start'})});
+$('vid').addEventListener('ended',()=>{watched=true;setDone();toast('잘 봤어요! 이제 미션을 해 봐요.')});
+$('skipWatch').addEventListener('click',()=>{watched=true;setDone();$('vid').pause()});
+$('doneBtn').addEventListener('click',()=>{const k=kid(),n=viewN;if(k.done.includes(n))return;k.done.push(n);save();
+ const m=M[n];$('pImg').src='img/'+WHO[m[1]][1]+'.png';$('pTitle').textContent='잘했어, '+k.name+'!';
+ $('pText').textContent=k.done.length>=20?'20칸을 다 칠했어요! 수료증을 받아요.':n+'번 동그라미를 칠했어요. 내일 또 만나요!';
+ $('praise').hidden=false;$('pOk').focus();});
+$('pOk').addEventListener('click',()=>{$('praise').hidden=true;viewN=null;show();window.scrollTo({top:0,behavior:'smooth'})});
+let adding=false;
+function openSetup(add){adding=add;hideAll();$('setup').hidden=false;$('nameIn').value='';$('nameErr').textContent='';
+ $('setupTitle').textContent=add?'아이를 한 명 더 추가해요':'아이 이름을 써 주세요';
+ $('setupText').innerHTML=add?'아이마다 체크판이 따로 생겨요.<br>위에서 이름을 눌러 바꿀 수 있어요.':'이름은 체크판과 수료증에 나와요.<br>이 휴대폰에만 저장돼요.';
+ $('setupBtn').textContent=add?'추가하기':'시작하기';$('setupCancel').hidden=!add;$('homeHelp').hidden=add;}
+$('setupCancel').addEventListener('click',()=>show());
+$('setupForm').addEventListener('submit',e=>{e.preventDefault();const v=$('nameIn').value.trim();
+ if(!v){$('nameErr').textContent='이름을 한 글자 이상 써 주세요.';$('nameIn').focus();return}
+ if(st.kids.some(k=>k.name===v)){$('nameErr').textContent='같은 이름이 벌써 있어요.';return}
+ if(st.kids.length>=3){$('nameErr').textContent='아이는 3명까지 추가할 수 있어요.';return}
+ const k={id:Date.now().toString(36),name:v,done:[]};st.kids.push(k);st.cur=k.id;save();viewN=null;show();toast(isOpen(1)?'반가워요, '+v+'! 1번 미션부터 해 봐요.':'반가워요, '+v+'! 미션은 '+dateKo(openDate(1))+'에 시작해요.')});
+$('helpBtn').addEventListener('click',()=>{openSetup(false);$('setupTitle').textContent='홈 화면 바로가기';$('setupText').textContent='아래를 따라 하면 돼요.';$('setupForm').hidden=true;$('homeHelp').hidden=false;$('homeHelp').open=true;
+ const back=document.createElement('button');back.className='big';back.textContent='돌아가기';back.addEventListener('click',()=>{back.remove();$('setupForm').hidden=false;show()});$('homeHelp').after(back)});
+$('resetBtn').addEventListener('click',()=>{$('cTitle').textContent=kid().name+'의 기록을 지울까요?';$('confirm').hidden=false;$('cNo').focus()});
+$('cNo').addEventListener('click',()=>{$('confirm').hidden=true});
+$('cYes').addEventListener('click',()=>{st.kids=st.kids.filter(k=>k.id!==st.cur);st.cur=st.kids[0]?st.kids[0].id:null;save();$('confirm').hidden=true;$('vid').pause();viewN=null;show()});
+$('certBtn').addEventListener('click',()=>{$('certName').textContent=kid().name;const d=new Date();$('certDate').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';$('certDlg').hidden=false;$('certOk').focus()});
+$('certOk').addEventListener('click',()=>{$('certDlg').hidden=true});
+const SHARE_TEXT='아이랑 하루 2분, 페니마을 돈 습관 미션이에요. 영상 보고 세 병에 용돈 나눠 보기부터 해 보세요!';
+async function shareIt(){const url=location.origin+location.pathname;
+ try{if(navigator.share){await navigator.share({title:'페니마을 오늘의 미션',text:SHARE_TEXT,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(SHARE_TEXT+' '+url);toast('주소를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.')}catch(e){toast('주소: '+url)}}
+$('shareBtn').addEventListener('click',shareIt);
+$('certShare').addEventListener('click',shareIt);
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+$('certSave').addEventListener('click',async()=>{
+ try{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  await (document.fonts?document.fonts.ready:Promise.resolve());
+  g.fillStyle='#FFF8EC';g.fillRect(0,0,W,H);g.fillStyle='#FFFDF6';g.strokeStyle='#E0A800';g.lineWidth=14;
+  g.beginPath();g.roundRect?g.roundRect(60,60,W-120,H-120,48):g.rect(60,60,W-120,H-120);g.fill();g.stroke();
+  g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(86,86,W-172,H-172,36):g.rect(86,86,W-172,H-172);g.stroke();
+  const ims=await Promise.all(['grandma','kong','bami','duri'].map(n=>loadImg('img/'+n+'.png')));
+  let x=W/2-4*95;for(const im of ims){if(im){const h=230,w=im.width*h/im.height;g.drawImage(im,x+95-w/2,200+(230-h),w,h)}x+=190}
+  g.textAlign='center';g.fillStyle='#E8506A';g.font='64px Jua, sans-serif';g.fillText('페니마을 돈 습관 지킴이',W/2,560);
+  g.fillStyle='#2B2F4A';g.font='120px Jua, sans-serif';g.fillText(kid().name,W/2,740);
+  g.font='44px "Gowun Dodum", sans-serif';g.fillText('한 달 동안 돈 공부를 끝까지 했어요.',W/2,860);
+  g.fillText($('certDate').textContent,W/2,940);g.fillStyle='#6F7391';g.font='36px "Gowun Dodum", sans-serif';g.fillText('페니마을 친구들 드림',W/2,1040);
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='페니마을_수료증_'+kid().name+'.png';document.body.appendChild(a);a.click();a.remove();
+  toast('수료증을 저장했어요. 사진첩이나 다운로드 폴더를 봐 주세요.')}catch(e){toast('저장이 안 됐어요. 화면을 캡처해 주세요.')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const id of['praise','confirm','certDlg'])if(!$(id).hidden){$(id).hidden=true;if(id==='praise'){viewN=null;show()}}});
+const UA=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(UA);
+if(isIOS)$('osAnd').hidden=true;if(isAnd)$('osIos').hidden=true;
+load();show();
+if(!st.kids.length||location.hash==='#start'){$('start').open=true}
+}
+</script>
+</body>
+</html>
