@@ -118,8 +118,8 @@ details small{color:var(--soft);font-size:14px}
   <video id="guideVid" controls playsinline preload="none" poster="v/guide.jpg" src="v/guide.mp4" style="width:100%;border-radius:14px;margin-top:8px;background:#000"></video>
   <ol class="steps">
     <li><b>받은 날 (5분)</b><br>냉장고 체크판 1장을 인쇄해 붙여요. 체크판의 QR을 휴대폰으로 찍고, 아이 이름을 쓰고 "시작하기"를 눌러요. 병이나 컵, 봉투 세 개도 준비해 두면 좋아요.</li>
-    <li><b>매일 (하루 2분)</b><br>이 페이지를 열면 오늘 미션이 바로 나와요. 받은 미션 영상 보기 → 오늘 할 일 하기 → "어른이 물어봐 주세요" 질문 하나 → 체크판 동그라미 칠하기.</li>
-    <li><b>주마다</b><br>미션은 한 주에 5편씩 열리고, 미션 영상은 같은 날 후원자에게 보내 드려요(1월 15일·22일·29일, 2월 5일). 주말에는 체크판의 별을 칠하며 한 주를 돌아봐요.</li>
+    <li><b>매일 (하루 2분)</b><br>이 페이지를 열면 오늘 미션이 바로 나와요. 미션 영상 보기 → 오늘 할 일 하기 → "어른이 물어봐 주세요" 질문 하나 → 체크판 동그라미 칠하기.</li>
+    <li><b>주마다</b><br>미션은 한 주에 5편씩 열리고, 미션 영상은 같은 날 후원자에게 미션 페이지에서 열어 드려요(1월 15일·22일·29일, 2월 5일). 주말에는 체크판의 별을 칠하며 한 주를 돌아봐요.</li>
     <li><b>자료실 PDF는 언제?</b><br>꼭 필요하지 않아요. 더 하고 싶은 날 "필수 10장"부터 꺼내 쓰세요. 세뱃돈 팩은 설날 전에 한 번.</li>
     <li><b>못 한 날은?</b><br>넘어가도 괜찮아요. 체크판 번호를 누르면 원하는 미션으로 갈 수 있어요.</li>
   </ol>
@@ -174,11 +174,11 @@ details small{color:var(--soft);font-size:14px}
   <div class="lab"><span class="chip" id="wkChip"></span><span id="numLab"></span></div>
   <h2 id="mTitle"></h2>
   <div class="vid" style="display:none"><video id="vid" playsinline preload="none"></video></div>
-  <div class="task"><div class="t">미션 영상</div><p>미션 영상은 후원자 선물로 날짜에 맞춰 보내 드려요(1월 15일·22일·29일, 2월 5일). 받은 영상을 본 뒤 아래 할 일을 해 봐요.</p></div>
+  <div class="task"><div class="t">미션 영상</div><p>미션 영상은 후원자 선물로 날짜에 맞춰 미션 페이지에서 열어 드려요(1월 15일·22일·29일, 2월 5일). 열리기 전날 메시지로 알려 드려요. 영상을 본 뒤 아래 할 일을 해 봐요.</p></div>
   <div class="task"><div class="t">오늘 할 일</div><p id="mTask"></p></div>
   <div class="ask"><div class="t">어른이 물어봐 주세요</div><p id="mAsk"></p></div>
   <button class="big" id="doneBtn" disabled>다 했어요! 동그라미 칠하기</button>
-  <p class="hint" id="doneHint">받은 미션 영상을 본 뒤 아래 버튼을 눌러 주세요.</p>
+  <p class="hint" id="doneHint">미션 영상을 본 뒤 아래 버튼을 눌러 주세요.</p>
   <div class="center"><button class="ghost" id="skipWatch">영상을 봤어요</button></div>
 </section>
 
@@ -196,10 +196,11 @@ details small{color:var(--soft);font-size:14px}
 
 <section id="stories" class="card" hidden>
   <h3>이야기 영상</h3>
-  <p class="sub">밤이와 친구들의 만화예요. 유튜브에서 열려요.<br>1화·2화는 한국어로 볼 수 있어요. 3화는 영어판이 먼저 나왔고, 한국어판은 준비하고 있어요.</p>
+  <p class="sub">밤이와 친구들의 만화예요. 유튜브에서 열려요.<br>1화부터 4화까지 한국어로 볼 수 있어요.</p>
   <a class="ep" href="https://youtu.be/R91W25c-skE" target="_blank" rel="noopener"><div><b>1화 · 로봇을 사고 싶은 밤이</b><br><span>모으기 · 쓰기 · 나누기</span></div><span class="go">보기</span></a>
   <a class="ep" href="https://youtu.be/uJf8Ovkbsu8" target="_blank" rel="noopener"><div><b>2화 · 주머니가 텅 빈 콩이</b><br><span>필요한 것 먼저, 갖고 싶은 건 다음</span></div><span class="go">보기</span></a>
-  <a class="ep" href="https://youtu.be/6FhBA4yP5yQ" target="_blank" rel="noopener"><div><b>3화 · 따뜻한 목도리 상자</b><br><span>조금씩 함께 나누기</span></div><span class="go">보기</span></a>
+  <a class="ep" href="https://youtu.be/S4HMFvyEKwk" target="_blank" rel="noopener"><div><b>3화 · 따뜻한 목도리 상자</b><br><span>조금씩 함께 나누기</span></div><span class="go">보기</span></a>
+  <a class="ep" href="https://youtu.be/JnQqpLSlA08" target="_blank" rel="noopener"><div><b>4화 · 썰매냐, 그림책이냐?</b><br><span>하나를 고르면 하나는 기다리기</span></div><span class="go">보기</span></a>
 </section>
 
 <section id="shareCard" class="card" hidden>
@@ -217,7 +218,7 @@ details small{color:var(--soft);font-size:14px}
   <button class="ghost" id="helpBtn">홈 화면 바로가기 만들기</button>
   <button class="ghost" id="resetBtn">이 아이 기록 지우기</button>
 </nav>
-<p class="note" id="aiNote" hidden>그림과 목소리를 만들 때 AI 도구를 썼어요.</p>
+<p class="note" id="aiNote" hidden>그림·음악·목소리를 만들 때 AI 도구를 썼어요.</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="dlg" id="praise" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
